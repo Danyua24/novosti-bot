@@ -140,7 +140,11 @@ def poslat(tekst):
         with urllib.request.urlopen("https://api.telegram.org/bot%s/sendMessage" % os.environ["TG_TOKEN"], d, timeout=20) as r:
             return json.load(r)["ok"]
     except Exception as e:                      # адрес с токеном в журнал не печатать
-        print("Телеграм не принял:", type(e).__name__, getattr(e, "code", ""))
+        try:
+            prichina = json.loads(e.read()).get("description", "")
+        except Exception:
+            prichina = ""
+        print("Телеграм не принял:", type(e).__name__, getattr(e, "code", ""), prichina)
         return False
 
 

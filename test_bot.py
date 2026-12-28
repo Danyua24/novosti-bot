@@ -18,7 +18,8 @@ bot.poslat = poslat
 def shag():
     ushlo.clear(); sys.argv = ["bot.py"]
     with contextlib.redirect_stdout(io.StringIO()): return bot.main()
-assert shag() == 0 and not ushlo, "первый запуск должен молчать"
+prinimaet = False; assert shag() == 1 and not os.path.exists(bot.SEEN), "ключ не принят — ошибка"
+prinimaet = True; assert shag() == 0 and len(ushlo) == 1 and "включён" in ushlo[0], "первый запуск — одно приветствие"
 assert shag() == 0 and not ushlo, "без нового — молчать"
 ids = [4, 1, 2, 3]; shag(); assert len(ushlo) == 2 and "Н4" in ushlo[0], ushlo
 shag(); assert not ushlo, "повтор одной новости"
@@ -30,7 +31,7 @@ shag(); assert len(ushlo) == 1 and "сутки" in ushlo[0]; shag(); assert not 
 padaet = False; shag(); assert len(ushlo) == 1 and "Н6" in ushlo[0], "после подъёма догнать пропущенное"
 ids = list(range(20, 6, -1)) + ids; shag(); assert len(ushlo) == 14 and "ещё 8" in ushlo[6], len(ushlo)
 shag(); assert not ushlo
-print("OK: 11 проверок")
+print("OK: 12 проверок")
 from bot import razobrat
 st = lambda x: json.dumps({"data": {"scheduled_reset": x, "active_watch": None}})
 assert razobrat(st(None), "status", None, "https://s/api/v1/status") == []

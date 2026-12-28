@@ -5,7 +5,7 @@
   python bot.py --suho      то же, но печатать вместо отправки и ничего не запоминать
   python bot.py --primer    показать по одному свежему сообщению из каждой ленты (не слать)
 
-Ключи — только из окружения: TG_TOKEN, TG_CHAT. Первый запуск ничего не шлёт: запоминает то, что уже есть.
+Ключи — только из окружения: TG_TOKEN, TG_CHAT. Первый запуск шлёт только «бот включён» и запоминает то, что уже есть.
 Лента упала — остальные работают; лежит сутки подряд — одно сообщение об этом.
 """
 import html, json, os, re, sys, time, urllib.parse, urllib.request
@@ -148,6 +148,9 @@ def main():
     suho, primer = "--suho" in sys.argv, "--primer" in sys.argv
     seen = json.load(open(SEEN, encoding="utf-8")) if os.path.exists(SEEN) else {}
     do = json.dumps(seen, sort_keys=True)
+    if not seen and not (suho or primer):        # самый первый запуск: проверить ключ и чат живым сообщением
+        if not poslat("✅ Бот включён. Буду присылать лимиты и новое в ChatGPT, Codex и Claude."):
+            return 1
     slat = print if suho or primer else poslat
 
     def odna(l):

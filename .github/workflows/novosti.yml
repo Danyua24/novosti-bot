@@ -1,7 +1,7 @@
 name: novosti
 on:
   schedule:
-    - cron: "3-58/5 * * * *"   # чаще раза в 5 минут GitHub не даёт
+    - cron: "*/5 * * * *"   # чаще раза в 5 минут GitHub не даёт
   workflow_dispatch:
 permissions:
   contents: write

@@ -1,0 +1,24 @@
+name: novosti
+on:
+  schedule:
+    - cron: "3-58/5 * * * *"   # чаще раза в 5 минут GitHub не даёт
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: novosti
+jobs:
+  proverka:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bot.py
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+      - if: always()
+        run: |
+          git add seen.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "seen"
+          git push -q
